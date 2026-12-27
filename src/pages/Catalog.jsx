@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import FlowerCard from '../components/FlowerCard.jsx';
 import { categories } from '../data/products.js';
@@ -16,6 +16,11 @@ export default function Catalog() {
   const { t, productText, categoryName } = usePreferences();
   const { activeProducts } = useProducts();
   const query = params.get('q') || '';
+  const [searchInput, setSearchInput] = useState(query);
+
+  useEffect(() => {
+    setSearchInput(query);
+  }, [query]);
   const selectedCategory = params.get('category') || 'all';
   const showFavorites = params.get('favorites') === 'true';
   const flowerType = params.get('type') || 'all';
@@ -73,6 +78,7 @@ export default function Catalog() {
           <label className="sort-control">{t('catalog.sort')} <select value={sort} onChange={(event) => updateFilter({ sort: event.target.value })}><option value="popular">{t('catalog.popular')}</option><option value="price-asc">{t('catalog.priceAsc')}</option><option value="price-desc">{t('catalog.priceDesc')}</option><option value="rating">{t('catalog.rating')}</option></select></label>
         </div>
         <div className="catalog-filter-row">
+          <label className="filter-field filter-search"><span>{t('catalog.search')}</span><input type="text" placeholder={t('common.searchBouquet')} value={searchInput} onChange={(event) => { setSearchInput(event.target.value); updateFilter({ q: event.target.value }); }} aria-label={t('common.searchBouquet')} /></label>
           <label className="filter-field"><span>{t('catalog.type')}</span><select value={flowerType} onChange={(event) => updateFilter({ type: event.target.value })}><option value="all">{t('catalog.typeAll')}</option>{flowerTypes.map((type) => <option key={type.id} value={type.id}>{type.label}</option>)}</select></label>
           <div className="filter-field filter-price-range"><span>{t('catalog.price')}</span><span className="filter-price-inputs"><input type="number" min="0" step="100" placeholder={t('catalog.minPrice')} value={minPrice} onChange={(event) => updateFilter({ min: event.target.value })} aria-label={t('catalog.minPrice')} /><span className="filter-dash">–</span><input type="number" min="0" step="100" placeholder={t('catalog.maxPrice')} value={maxPrice} onChange={(event) => updateFilter({ max: event.target.value })} aria-label={t('catalog.maxPrice')} /></span></div>
           {availableSizes.length > 0 && <div className="filter-field"><span>{t('common.sizeLabel')}</span><div className="filter-chips filter-sizes"><button type="button" className={size === 'all' ? 'active' : ''} onClick={() => updateFilter({ size: 'all' })}>{t('catalog.sizeAll')}</button>{availableSizes.map((sizeOption) => <button key={sizeOption} type="button" className={size === sizeOption ? 'active' : ''} onClick={() => updateFilter({ size: sizeOption })}>{sizeLabels[sizeOption] || sizeOption}</button>)}</div></div>}

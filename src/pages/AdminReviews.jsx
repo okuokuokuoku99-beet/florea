@@ -42,6 +42,15 @@ export default function AdminReviews() {
     else loadAllAdminReviews();
   }, [filter, loadAdminReviews, loadAllAdminReviews]);
 
+  useEffect(() => {
+    const onFocus = () => {
+      if (filter === 'pending') loadAdminReviews();
+      else loadAllAdminReviews();
+    };
+    window.addEventListener('focus', onFocus);
+    return () => window.removeEventListener('focus', onFocus);
+  }, [filter, loadAdminReviews, loadAllAdminReviews]);
+
   const filtered = useMemo(() => {
     if (filter === 'pending') return reviews.filter((item) => item.status === 'pending');
     if (filter === 'approved') return reviews.filter((item) => item.status === 'approved');

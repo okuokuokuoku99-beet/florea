@@ -51,7 +51,7 @@ function emptyForm() {
 }
 
 export default function AdminProducts() {
-  const { t } = usePreferences();
+  const { t, language } = usePreferences();
   const { categoryName } = usePreferences();
   const { products, createProduct, updateProduct, deleteProduct, loading, error } = useProducts();
   const [open, setOpen] = useState(false);
@@ -62,6 +62,8 @@ export default function AdminProducts() {
   const [galleryPreviews, setGalleryPreviews] = useState([]);
   const [message, setMessage] = useState({ text: '', kind: 'info' });
   const [saving, setSaving] = useState(false);
+  const [search, setSearch] = useState('');
+  const [categoryFilter, setCategoryFilter] = useState('');
   const [confirmDeleteId, setConfirmDeleteId] = useState(null);
   const mainInputRef = useRef(null);
   const galleryInputRef = useRef(null);
@@ -70,6 +72,14 @@ export default function AdminProducts() {
     () => products.map((product) => ADMIN_IMAGE_OVERRIDES[product.id] ? { ...product, image: ADMIN_IMAGE_OVERRIDES[product.id] } : product),
     [products],
   );
+
+  const filtered = useMemo(() => {
+    return displayProducts.filter((product) => {
+      if (search && !String(product.name).toLowerCase().includes(String(search).toLowerCase())) return false;
+      if (categoryFilter && product.category !== categoryFilter) return false;
+      return true;
+    });
+  }, [displayProducts, search, categoryFilter]);
 
   const showMessage = (text, kind = 'info') => {
     setMessage({ text, kind });
@@ -243,14 +253,23 @@ export default function AdminProducts() {
       {error && <p className="error-message" role="alert">{error}</p>}
       {message.text && <p className={`message ${message.kind}`} role="status">{message.text}</p>}
 
+      <div className="admin-filter-bar" aria-label={t('admin.reviewsTitle')}>
+        <label htmlFor="admin-product-search">{t('common.searchBouquet')}</label>
+        <input id="admin-product-search" type="text" placeholder={t('common.searchBouquet')} value={search} onChange={(event) => setSearch(event.target.value)} />
+        <label htmlFor="admin-product-category">{language === 'kg' ? 'Түрү' : language === 'ru' ? 'Категория' : 'Category'}</label>
+        <select id="admin-product-category" value={categoryFilter} onChange={(event) => setCategoryFilter(event.target.value)}>
+          <option value="">{t('common.all')}</option>
+          {categories.map((category) => <option key={category.id} value={category.id}>{categoryName(category.id)}</option>)}
+        </select>
+      </div>
       <div className="product-admin-table">
         <table>
           <thead>
             <tr>{columns.map((column) => <th key={column.key}>{column.label}</th>)}</tr>
           </thead>
           <tbody>
-            {displayProducts.length ? (
-              displayProducts.map((product) => (
+            {filtered.length ? (
+              filtered.map((product) => (
                 <tr key={product.id} className={product.archived ? 'product-admin-row archived' : 'product-admin-row'}>
                   <td className="product-admin-photo">
                     <img src={product.image} alt="" loading="lazy" />

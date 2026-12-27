@@ -14,6 +14,8 @@ import OrderSuccess from './pages/OrderSuccess.jsx';
 import ProductDetails from './pages/ProductDetails.jsx';
 import ResetPassword from './pages/ResetPassword.jsx';
 import AdminBookings from './pages/AdminBookings.jsx';
+import AdminDashboard from './pages/AdminDashboard.jsx';
+import AdminOrders from './pages/AdminOrders.jsx';
 import AdminProducts from './pages/AdminProducts.jsx';
 import AdminReviews from './pages/AdminReviews.jsx';
 import { ProductsProvider } from './context/ProductsContext.jsx';
@@ -37,7 +39,9 @@ export default function App() {
           <Route path="contacts" element={<Contacts />} />
           <Route path="forgot-password" element={<ForgotPassword />} />
           <Route path="reset-password" element={<ResetPassword />} />
+          <Route path="admin" element={<AdminDashboard />} />
           <Route path="admin/bookings" element={<AdminBookings />} />
+          <Route path="admin/orders" element={<AdminOrders />} />
           <Route path="admin/products" element={<AdminProducts />} />
           <Route path="admin/reviews" element={<AdminReviews />} />
           <Route path="*" element={<NotFound />} />

@@ -61,3 +61,17 @@ export function resetPassword(token, password) {
     body: JSON.stringify({ token, password }),
   });
 }
+
+export function getProfile(sessionToken) {
+  return request('/profile', {
+    headers: { Authorization: `Bearer ${sessionToken}` },
+  });
+}
+
+export function updateProfile(sessionToken, data) {
+  return request('/profile', {
+    method: 'PATCH',
+    headers: { Authorization: `Bearer ${sessionToken}` },
+    body: JSON.stringify(data),
+  });
+}

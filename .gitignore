@@ -3,3 +3,8 @@ dist/
 .env*
 !.env.example
 server-data/
+
+server-data-backup/
+backups/
+_test_update.mjs
+=

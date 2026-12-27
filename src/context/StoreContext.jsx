@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { createOrder } from '../api/orders.js';
 import { login, register } from '../api/auth.js';
 
 const StoreContext = createContext(null);
@@ -27,7 +28,6 @@ function useStoredState(key, initialValue, isValid = () => true) {
 export function StoreProvider({ children }) {
   const [cart, setCart] = useStoredState('florea-cart', []);
   const [favorites, setFavorites] = useStoredState('florea-favorites', [], Array.isArray);
-  const [orders, setOrders] = useStoredState('florea-orders', []);
   const [messages, setMessages] = useStoredState('florea-messages', []);
   const [user, setUser] = useStoredState('florea-user', null);
   const [sessionToken, setSessionToken] = useStoredState('florea-session', null);
@@ -66,13 +66,8 @@ export function StoreProvider({ children }) {
     );
   };
 
-  const placeOrder = (order) => {
-    const savedOrder = {
-      ...order,
-      id: `FL-${Date.now().toString().slice(-7)}`,
-      createdAt: new Date().toISOString(),
-    };
-    setOrders((items) => [savedOrder, ...items]);
+  const placeOrder = async (order) => {
+    const savedOrder = await createOrder(order);
     setCart([]);
     return savedOrder;
   };
@@ -106,7 +101,6 @@ export function StoreProvider({ children }) {
     () => ({
       cart,
       favorites,
-      orders,
       messages,
       user,
       sessionToken,
@@ -130,7 +124,7 @@ export function StoreProvider({ children }) {
         setUser(null);
       },
     }),
-    [cart, favorites, orders, messages, user, sessionToken],
+    [cart, favorites, messages, user, sessionToken],
   );
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;

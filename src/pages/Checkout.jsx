@@ -11,6 +11,8 @@ export default function Checkout() {
   const navigate = useNavigate();
   const { products: allProducts } = useProducts();
   const [deliveryMethod, setDeliveryMethod] = useState('courier');
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
   const resolveItem = (item) => {
     const base = allProducts.find((entry) => entry.id === item.id);
     if (!base) return item.price != null ? item : null;
@@ -22,15 +24,33 @@ export default function Checkout() {
   }, 0);
   if (!cart.length) return <div className="page container empty-state"><span>✿</span><h1>{t('checkout.emptyTitle')}</h1><p>{t('checkout.emptyDescription')}</p><Link className="button button-primary" to="/catalog">{t('common.backToCatalog')}</Link></div>;
 
-  const submitOrder = (event) => {
+  const submitOrder = async (event) => {
     event.preventDefault();
+    if (submitting) return;
+    setError('');
+    setSubmitting(true);
     const formData = new FormData(event.currentTarget);
-    const order = placeOrder({
+    const payload = {
       customer: Object.fromEntries(formData.entries()),
       items: cart,
       total,
-    });
-    navigate('/order-success', { state: { order } });
+    };
+    try {
+      const order = await placeOrder(payload);
+      setSubmitting(false);
+      navigate('/order-success', { state: { order } });
+    } catch (submitError) {
+      setSubmitting(false);
+      if (submitError instanceof TypeError) {
+        setError(t('order.networkError'));
+      } else if (submitError?.message === 'invalidOrder') {
+        setError(t('order.invalid'));
+      } else if (['orderSaveFailed', 'serverError', 'requestFailed'].includes(submitError?.message)) {
+        setError(t('order.genericError'));
+      } else {
+        setError(submitError?.message || t('order.genericError'));
+      }
+    }
   };
 
   return (
@@ -42,7 +62,8 @@ export default function Checkout() {
         <fieldset><legend>{t('checkout.deliveryDetails')}</legend><div className="form-grid">{deliveryMethod === 'courier' ? <label className="full-width">{t('checkout.address')}<input name="address" required placeholder={t('checkout.addressPlaceholder')} /></label> : <p className="delivery-pickup-note">{t('checkout.pickupNote')}</p>}<label>{t('checkout.date')}<input name="date" type="date" required min={new Date().toISOString().slice(0, 10)} /></label><label>{t('checkout.time')}<select name="time" defaultValue="12:00–15:00"><option>09:00–12:00</option><option>12:00–15:00</option><option>15:00–18:00</option><option>18:00–21:00</option></select></label><label className="full-width">{t('checkout.card')}<textarea name="note" rows="3" placeholder={t('checkout.cardPlaceholder')} /></label></div></fieldset>
         <fieldset><legend>{t('checkout.payment')}</legend><label className="radio-option"><input name="payment" type="radio" value="cash" defaultChecked /> {t('checkout.cash')} <span>{t('cart.free')}</span></label><label className="radio-option"><input name="payment" type="radio" value="card" /> {t('checkout.cardPayment')}</label></fieldset>
         <p className="demo-notice">{t('checkout.demoNotice')}</p>
-        <button className="button button-primary" type="submit">{t('checkout.confirm')} <span>↗</span></button>
+        {error && <p className="error-message" role="alert">{error}</p>}
+        <button className="button button-primary" type="submit" disabled={submitting} aria-busy={submitting}>{submitting ? t('checkout.submitting') : t('checkout.confirm')} <span>↗</span></button>
       </form><aside className="order-summary"><h2>{t('checkout.order')}</h2>        {cart.map((item) => { const product = resolveItem(item); const localizedProduct = product && translateProduct(product); return product ? <div className="checkout-product" key={`${item.id}-${item.size}`}><span>{localizedProduct.name} × {item.quantity}</span><b>{formatPrice(getProductPrice(product, item.size) * item.quantity)}</b></div> : null; })}<hr /><div className="summary-total"><strong>{t('cart.total')}</strong><strong>{formatPrice(total)}</strong></div><small>{deliveryMethod === 'courier' ? t('checkout.cityDeliveryIncluded') : t('checkout.pickupFree')}</small></aside></div>
     </div>
   );

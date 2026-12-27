@@ -11,6 +11,7 @@ export default function ReviewForm({ productId, onClose }) {
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
+  const [error, setError] = useState('');
 
   const validate = () => {
     const next = {};
@@ -38,8 +39,10 @@ export default function ReviewForm({ productId, onClose }) {
         rating,
         text: text.trim(),
       });
+      setError('');
       setSent(true);
-    } catch {
+    } catch (submitError) {
+      setError(submitError?.message || t('common.reviewSubmitError'));
       setSent(false);
     } finally {
       setSubmitting(false);
@@ -67,6 +70,7 @@ export default function ReviewForm({ productId, onClose }) {
         ) : (
           <form onSubmit={handleSubmit} className="review-form">
             <h2 className="review-form-title">{t('common.leaveReview')}</h2>
+            {error && <p className="error-message" role="alert">{error}</p>}
             <div className="review-field">
               <label className="review-field-label">{t('common.reviewName')}</label>
               <input

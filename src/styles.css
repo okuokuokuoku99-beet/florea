@@ -282,12 +282,39 @@ h1 em, h2 em { color: var(--pink); font-weight: 400; }
 .order-success { min-height: 430px; }
 .order-success .demo-notice { max-width: 460px; margin: 3px 0 20px; text-align: left; }
 .account-page { display: grid; min-height: 62vh; place-items: center; }
-.account-card { width: min(440px, 100%); padding: 34px; border: 1px solid var(--line); border-radius: 5px; background: white; box-shadow: 0 18px 50px #50342c0a; }
+.account-card { width: min(920px, 100%); padding: 42px 46px; border: 1px solid var(--line); border-radius: 12px; background: white; box-shadow: 0 18px 50px #50342c0a; }
 .account-card h1 { margin: 10px 0; font-size: 36px; }
 .account-card > p:not(.demo-notice) { margin-bottom: 23px; color: var(--muted); font-size: 12px; line-height: 1.7; }
 .account-card .checkout-form { gap: 14px; }
 .account-card .demo-notice { margin-top: 18px; }
 .account-card .text-button { margin-top: 16px; padding: 0; }
+.account-header { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+.account-profile-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 20px 0 24px; }
+.account-field { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-soft); }
+.account-field label { color: var(--muted); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+.account-field p { margin: 0; color: var(--ink); font-size: 13px; font-weight: 500; }
+.account-edit-form { display: grid; gap: 16px; margin-top: 18px; }
+.account-edit-form .account-field { background: var(--surface-raised); }
+.account-edit-form input { width: 100%; min-height: 40px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); font-size: 11px; }
+.account-form-actions { display: flex; justify-content: flex-end; gap: 10px; padding-top: 6px; border-top: 1px solid var(--line); margin-top: 8px; }
+.account-section { margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--line); }
+.account-section h2 { margin: 0 0 16px; font: 500 22px/1.2 var(--serif); color: var(--ink); }
+.account-filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+.account-filter-bar label { color: var(--muted); font-size: 11px; font-weight: 600; }
+.account-filter-bar select, .account-filter-bar input[type="date"] { min-height: 38px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-raised); color: var(--ink); font-size: 11px; }
+.account-orders-table, .account-bookings-table { width: 100%; border-collapse: collapse; margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface-raised); font-size: 11px; }
+.account-orders-table th, .account-orders-table td, .account-bookings-table th, .account-bookings-table td { padding: 12px 14px; border-bottom: 1px solid var(--line); color: var(--ink); text-align: left; }
+.account-orders-table th, .account-bookings-table th { background: var(--surface-soft); color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; font-size: 10px; }
+.account-orders-table tr:last-child td, .account-bookings-table tr:last-child td { border-bottom: 0; }
+.account-actions { display: flex; align-items: center; justify-content: center; gap: 18px; }
+@media (max-width: 720px) {
+  .account-card { padding: 25px 19px; }
+  .account-profile-grid { grid-template-columns: 1fr; }
+  .account-filter-bar { flex-direction: column; align-items: stretch; }
+  .account-filter-bar select, .account-filter-bar input[type="date"] { width: 100%; }
+  .account-orders-table, .account-bookings-table { display: block; overflow-x: auto; }
+  .account-actions { flex-direction: column; }
+}
 .about-story { display: grid; grid-template-columns: 1fr 1fr; gap: 9%; align-items: center; padding-block: 20px 70px; }
 .about-art { overflow: hidden; border-radius: 48% 48% 4px 4px; }
 .about-art img { display: block; width: 100%; height: 400px; object-fit: cover; object-position: center 52%; }

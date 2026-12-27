@@ -23,7 +23,7 @@ async function fetchJson(path, options = {}) {
   return data;
 }
 
-function authHeaders() {
+function authHeaders(sessionToken) {
   const headers = { 'Content-Type': 'application/json' };
   if (sessionToken) headers.Authorization = `Bearer ${sessionToken}`;
   return headers;
@@ -62,7 +62,7 @@ export function ReviewsProvider({ children }) {
   const setReviewStatus = useCallback(async (id, status) => {
       const data = await fetchJson(`/api/reviews/${encodeURIComponent(id)}`, {
         method: 'PATCH',
-        headers: authHeaders(),
+        headers: authHeaders(sessionToken),
         body: JSON.stringify({ status }),
       });
     return data;
@@ -71,7 +71,7 @@ export function ReviewsProvider({ children }) {
   const deleteReview = useCallback(async (id) => {
     const data = await fetchJson(`/api/reviews/${encodeURIComponent(id)}`, {
       method: 'DELETE',
-      headers: authHeaders(),
+      headers: authHeaders(sessionToken),
     });
     return data;
   }, [sessionToken]);
@@ -80,7 +80,7 @@ export function ReviewsProvider({ children }) {
     setLoading(true);
     setError(null);
     try {
-      const data = await fetchJson('/api/reviews?status=pending', { headers: authHeaders() });
+      const data = await fetchJson('/api/reviews?status=pending', { headers: authHeaders(sessionToken) });
       const normalized = Array.isArray(data) ? data : [];
       setReviews(normalized);
     } catch (loadError) {
@@ -95,7 +95,7 @@ export function ReviewsProvider({ children }) {
     setLoading(true);
     setError(null);
     try {
-      const data = await fetchJson('/api/reviews', { headers: authHeaders() });
+      const data = await fetchJson('/api/reviews', { headers: authHeaders(sessionToken) });
       const normalized = Array.isArray(data) ? data : [];
       setReviews(normalized);
     } catch (loadError) {
