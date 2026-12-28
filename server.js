@@ -632,8 +632,12 @@ function publicUser(account) {
   };
 }
 
+import net from 'node:net';
+
 function clientIp(request) {
-  return request.socket.remoteAddress || 'unknown';
+  const remoteAddress = request.socket?.remoteAddress || '';
+  if (net.isIP(remoteAddress)) return remoteAddress;
+  return 'unknown';
 }
 
 function isAdminAccount(account) {
@@ -1012,6 +1016,12 @@ const server = http.createServer(async (request, response) => {
 
   if (url.pathname === '/api/bookings' && request.method === 'POST') {
     try {
+      const ipRetry = rateLimit(`booking:ip:${clientIp(request)}`, 5, 15 * 60 * 1000);
+      if (ipRetry) {
+        sendJson(response, 429, { error: 'tooManyRequests' }, { 'Retry-After': String(ipRetry) });
+        return;
+      }
+
       const body = await readJson(request);
       const required = ['productId', 'productName', 'customerName', 'phone', 'date', 'time', 'quantity'];
       if (required.some((key) => body[key] === undefined || body[key] === null || String(body[key]).trim() === '') || Number(body.quantity) < 1) {
@@ -1038,8 +1048,15 @@ const server = http.createServer(async (request, response) => {
         updatedAt: new Date().toISOString(),
       };
 
-      const bookingSession = await authenticate(request);
-      if (bookingSession) booking.userId = bookingSession.userId;
+const bookingSession = await authenticate(request);
+if (bookingSession?.userId) {
+  booking.userId = bookingSession.userId;
+  const userRetry = rateLimit(`booking:user:${bookingSession.userId}`, 10, 15 * 60 * 1000);
+  if (userRetry) {
+    sendJson(response, 429, { error: 'tooManyRequests' }, { 'Retry-After': String(userRetry) });
+    return;
+  }
+}
 
       if (USE_DB) {
         try {
@@ -1065,6 +1082,11 @@ const server = http.createServer(async (request, response) => {
   if (url.pathname.startsWith('/api/bookings/') && request.method === 'PATCH') {
     const id = decodeURIComponent(url.pathname.slice('/api/bookings/'.length));
     try {
+      const adminIpRetry = rateLimit(`admin:ip:${clientIp(request)}`, 60, 5 * 60 * 1000);
+      if (adminIpRetry) {
+        sendJson(response, 429, { error: 'tooManyRequests' }, { 'Retry-After': String(adminIpRetry) });
+        return;
+      }
       if (!(await requireAdmin())) {
         sendJson(response, 403, { error: 'adminRequired' });
         return;
@@ -1107,6 +1129,11 @@ const server = http.createServer(async (request, response) => {
 
   if (url.pathname === '/api/admin/stats' && request.method === 'GET') {
     try {
+      const adminIpRetry = rateLimit(`admin:ip:${clientIp(request)}`, 60, 5 * 60 * 1000);
+      if (adminIpRetry) {
+        sendJson(response, 429, { error: 'tooManyRequests' }, { 'Retry-After': String(adminIpRetry) });
+        return;
+      }
       if (!(await isAdmin(request))) {
         sendJson(response, 403, { error: 'adminRequired' });
         return;
@@ -1133,6 +1160,11 @@ const server = http.createServer(async (request, response) => {
   }
   if (url.pathname === '/api/orders' && request.method === 'GET') {
     try {
+      const adminIpRetry = rateLimit(`admin:ip:${clientIp(request)}`, 60, 5 * 60 * 1000);
+      if (adminIpRetry) {
+        sendJson(response, 429, { error: 'tooManyRequests' }, { 'Retry-After': String(adminIpRetry) });
+        return;
+      }
       if (!(await isAdmin(request))) {
         sendJson(response, 403, { error: 'adminRequired' });
         return;
@@ -1148,6 +1180,12 @@ const server = http.createServer(async (request, response) => {
 
   if (url.pathname === '/api/orders' && request.method === 'POST') {
     try {
+      const ipRetry = rateLimit(`order:ip:${clientIp(request)}`, 5, 15 * 60 * 1000);
+      if (ipRetry) {
+        sendJson(response, 429, { error: 'tooManyRequests' }, { 'Retry-After': String(ipRetry) });
+        return;
+      }
+
       const body = await readJson(request);
       const parsed = parseOrderPayload(body);
       if (!parsed) {
@@ -1155,9 +1193,18 @@ const server = http.createServer(async (request, response) => {
         return;
       }
 
-      let orderUserId = null;
-      const session = await authenticate(request);
-      if (session) orderUserId = session.userId;
+let orderUserId = null;
+const session = await authenticate(request);
+if (session) {
+  orderUserId = session.userId;
+  if (session.userId) {
+    const userRetry = rateLimit(`order:user:${session.userId}`, 10, 15 * 60 * 1000);
+    if (userRetry) {
+      sendJson(response, 429, { error: 'tooManyRequests' }, { 'Retry-After': String(userRetry) });
+      return;
+    }
+  }
+}
 
       let order = null;
       for (let attempt = 0; attempt < 5; attempt += 1) {
@@ -1186,8 +1233,18 @@ const server = http.createServer(async (request, response) => {
   if (url.pathname.startsWith('/api/orders/') && request.method === 'PATCH') {
     const id = decodeURIComponent(url.pathname.slice('/api/orders/'.length));
     try {
+      const adminIpRetry = rateLimit(`admin:ip:${clientIp(request)}`, 60, 5 * 60 * 1000);
+      if (adminIpRetry) {
+        sendJson(response, 429, { error: 'tooManyRequests' }, { 'Retry-After': String(adminIpRetry) });
+        return;
+      }
       if (!(await requireAdmin())) {
         sendJson(response, 403, { error: 'adminRequired' });
+        return;
+      }
+      const adminRetry = rateLimit(`admin:ip:${clientIp(request)}`, 30, 5 * 60 * 1000);
+      if (adminRetry) {
+        sendJson(response, 429, { error: 'tooManyRequests' }, { 'Retry-After': String(adminRetry) });
         return;
       }
       const body = await readJson(request);
@@ -1385,6 +1442,11 @@ const server = http.createServer(async (request, response) => {
 
   if (url.pathname === '/api/products' && request.method === 'POST') {
     try {
+      const adminIpRetry = rateLimit(`admin:ip:${clientIp(request)}`, 60, 5 * 60 * 1000);
+      if (adminIpRetry) {
+        sendJson(response, 429, { error: 'tooManyRequests' }, { 'Retry-After': String(adminIpRetry) });
+        return;
+      }
       if (!(await requireAdmin())) {
         sendJson(response, 403, { error: 'adminRequired' });
         return;
@@ -1504,6 +1566,11 @@ const server = http.createServer(async (request, response) => {
   if (url.pathname.startsWith('/api/products/') && (request.method === 'PATCH' || request.method === 'DELETE')) {
     const id = decodeURIComponent(url.pathname.slice('/api/products/'.length));
     try {
+      const adminIpRetry = rateLimit(`admin:ip:${clientIp(request)}`, 60, 5 * 60 * 1000);
+      if (adminIpRetry) {
+        sendJson(response, 429, { error: 'tooManyRequests' }, { 'Retry-After': String(adminIpRetry) });
+        return;
+      }
       if (!(await requireAdmin())) {
         sendJson(response, 403, { error: 'adminRequired' });
         return;
@@ -1631,13 +1698,13 @@ const server = http.createServer(async (request, response) => {
 
   if (url.pathname === '/api/reviews' && request.method === 'POST') {
     try {
-      const body = await readJson(request);
-
       const ipRetry = rateLimit(`review:ip:${clientIp(request)}`, 10, 60 * 60 * 1000);
       if (ipRetry) {
         sendJson(response, 429, { error: 'tooManyRequests' }, { 'Retry-After': String(ipRetry) });
         return;
       }
+
+      const body = await readJson(request);
 
       const productId = String(body.productId || '').trim();
       const author = String(body.author || '').trim();
@@ -1695,8 +1762,18 @@ const server = http.createServer(async (request, response) => {
   if (url.pathname.startsWith('/api/reviews/') && (request.method === 'PATCH' || request.method === 'DELETE')) {
     const id = decodeURIComponent(url.pathname.slice('/api/reviews/'.length));
     try {
+      const adminIpRetry = rateLimit(`admin:ip:${clientIp(request)}`, 60, 5 * 60 * 1000);
+      if (adminIpRetry) {
+        sendJson(response, 429, { error: 'tooManyRequests' }, { 'Retry-After': String(adminIpRetry) });
+        return;
+      }
       if (!(await requireAdmin())) {
         sendJson(response, 403, { error: 'adminRequired' });
+        return;
+      }
+      const adminRetry = rateLimit(`admin:ip:${clientIp(request)}`, 30, 5 * 60 * 1000);
+      if (adminRetry) {
+        sendJson(response, 429, { error: 'tooManyRequests' }, { 'Retry-After': String(adminRetry) });
         return;
       }
       if (USE_DB) {
@@ -1772,13 +1849,13 @@ const server = http.createServer(async (request, response) => {
 
   if (url.pathname === '/api/auth/register' && request.method === 'POST') {
     try {
-      const body = await readJson(request);
-
       const ipRetry = rateLimit(`register:ip:${clientIp(request)}`, 5, 60 * 60 * 1000);
       if (ipRetry) {
         sendJson(response, 429, { error: 'tooManyRequests' }, { 'Retry-After': String(ipRetry) });
         return;
       }
+
+      const body = await readJson(request);
 
       const name = String(body.name || '').trim();
       const email = normalizeEmail(body.email);
