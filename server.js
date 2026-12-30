@@ -981,7 +981,7 @@ async function sendBrevoEmail(to, subject, htmlContent) {
       method: 'POST',
       headers: {
         Accept: 'application/json',
-        'Content-Type': 'application/json',
+        'Content-Type': 'application/json; charset=utf-8',
         'api-key': BREVO_API_KEY,
       },
       body: JSON.stringify({
@@ -2067,17 +2067,18 @@ if (session) {
 
         const resetUrl = `${publicBaseUrl(request)}/reset-password?token=${token}`;
         const html = `
+          <meta charset="utf-8">
           <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background: #fffaf7; color: #382c2b;">
-            <h2 style="color: #c64b67;">FLOREA вЂ” Р’РѕСЃСЃС‚Р°РЅРѕРІР»РµРЅРёРµ РїР°СЂРѕР»СЏ</h2>
-            <p>Р’С‹ Р·Р°РїСЂРѕСЃРёР»Рё СЃР±СЂРѕСЃ РїР°СЂРѕР»СЏ.</p>
-            <p>РџРµСЂРµР№РґРёС‚Рµ РїРѕ СЃСЃС‹Р»РєРµ РЅРёР¶Рµ, С‡С‚РѕР±С‹ СЃРѕР·РґР°С‚СЊ РЅРѕРІС‹Р№ РїР°СЂРѕР»СЊ. РЎСЃС‹Р»РєР° РґРµР№СЃС‚РІРёС‚РµР»СЊРЅР° 30 РјРёРЅСѓС‚.</p>
-            <a href="${resetUrl}" style="display: inline-block; padding: 12px 24px; background: #c64b67; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: 600;">РЎРѕР·РґР°С‚СЊ РЅРѕРІС‹Р№ РїР°СЂРѕР»СЊ</a>
-            <p style="font-size: 12px; color: #897a76; margin-top: 20px;">Р•СЃР»Рё РІС‹ РЅРµ Р·Р°РїСЂР°С€РёРІР°Р»Рё СЌС‚РѕС‚ СЃР±СЂРѕСЃ, РїСЂРѕРёРіРЅРѕСЂРёСЂСѓР№С‚Рµ СЌС‚Рѕ РїРёСЃСЊРјРѕ.</p>
+            <h2 style="color: #c64b67;">FLOREA — Восстановление пароля</h2>
+            <p>Вы запросили сброс пароля.</p>
+            <p>Перейдите по ссылке ниже, чтобы создать новый пароль. Ссылка действительна 30 минут.</p>
+            <a href="${resetUrl}" style="display: inline-block; padding: 12px 24px; background: #c64b67; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: 600;">Создать новый пароль</a>
+            <p style="font-size: 12px; color: #897a76; margin-top: 20px;">Если вы не запрашивали этот сброс, проигнорируйте это письмо.</p>
           </div>
         `;
 
         try {
-          await sendBrevoEmail(email, 'FLOREA вЂ” Р’РѕСЃСЃС‚Р°РЅРѕРІР»РµРЅРёРµ РїР°СЂРѕР»СЏ', html);
+          await sendBrevoEmail(email, 'FLOREA — Восстановление пароля', html);
         } catch (emailError) {
           console.error('Brevo reset email failed:', emailError.message);
         }
