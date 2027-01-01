@@ -594,6 +594,7 @@ html[data-theme='night'] .section-tinted { transition: background-color .25s eas
   .search-form.search-open input { display: block; width: 100%; }
   .search-form button { font-size: 22px; }
   .header-icon { display: grid; }
+  .header-icon span { font-size: 19px; }
   .header-account { gap: 4px; padding: 7px 8px; font-size: 9px; }
   .header-account svg { width: 15px; height: 15px; }
   .cart-pill { width: 30px; height: 32px; }
