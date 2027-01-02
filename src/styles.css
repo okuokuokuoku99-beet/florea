@@ -146,7 +146,7 @@ h1 em, h2 em { color: var(--pink); font-weight: 400; }
 .flower-card-art .flower-art { min-height: 225px; }
 .flower-card-art .flower-art svg { width: 75%; }
 .favorite-button { position: absolute; z-index: 1; top: 12px; right: 12px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: rgba(255,255,255,.88); color: #7e6863; font-size: 21px; cursor: pointer; }
-.favorite-button.is-favorite, .detail-favorite.is-favorite { color: var(--pink); }
+.favorite-button.is-favorite, .detail-favorite.is-favorite { color: #e27e98; }
 .flower-card-copy { padding: 14px 15px 15px; }
 .flower-card-title { display: block; font: 500 17px var(--serif); }
 .flower-card-meta { display: block; margin-top: 6px; color: var(--muted); font-size: 10px; }
