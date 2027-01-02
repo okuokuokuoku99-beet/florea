@@ -578,16 +578,16 @@ html[data-theme='night'] .section-tinted { transition: background-color .25s eas
 
 @media (max-width: 720px) {
   .container { width: min(100% - 36px, 560px); }
-  .header-inner { width: calc(100% - 32px); min-height: 66px; justify-content: space-between; gap: 8px; }
+  .header-inner { width: calc(100% - 32px); min-height: 104px; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   .brand { gap: 5px; font-size: 18px; }
   .brand-mark { width: 32px; height: 38px; }
   .brand small, .menu-toggle span { display: none; }
   .menu-toggle { display: flex; align-items: center; gap: 8px; margin-left: auto; border: 0; background: none; color: var(--pink); font-size: 10px; cursor: pointer; }
   .menu-toggle b { font-size: 18px; }
-  .main-nav { position: absolute; top: 65px; left: 0; right: 0; display: none; align-items: stretch; gap: 0; padding: 7px 18px 16px; border-bottom: 1px solid var(--line); background: var(--cream); }
+  .main-nav { position: absolute; top: 104px; left: 0; right: 0; display: none; align-items: stretch; gap: 0; padding: 7px 18px 16px; border-bottom: 1px solid var(--line); background: var(--cream); }
   .main-nav.menu-open { display: flex; flex-direction: column; }
   .main-nav a { padding: 13px 4px; border-bottom: 1px solid #f2e7e2; }
-  .header-actions { gap: 4px; }
+  .header-actions { gap: 6px; flex: 1 1 100%; justify-content: flex-end; }
   .search-form { width: 30px; height: 32px; padding: 0; justify-content: center; border: 0; background: transparent; }
   .search-form.search-open { position: absolute; z-index: 21; left: 16px; right: 16px; width: auto; justify-content: space-between; padding: 4px 10px; border: 1px solid var(--line); background: white; }
   .search-form input { display: none; }
@@ -614,8 +614,8 @@ html[data-theme='night'] .section-tinted { transition: background-color .25s eas
   .home-page .hero-benefits { margin-top: 24px; padding-block: 10px; }
   .home-page .hero-visual { inset: auto; }
   .home-page .hero-art .flower-photo { object-fit: fill; }
-  .site-header:has(+ main .home-page) .header-inner { width: calc(100% - 32px); min-height: 66px; }
-  .site-header:has(+ main .home-page) .header-actions { gap: 4px; }
+  .site-header:has(+ main .home-page) .header-inner { width: calc(100% - 32px); min-height: 104px; }
+  .site-header:has(+ main .home-page) .header-actions { gap: 6px; }
   .site-header:has(+ main .home-page) .search-form { width: 30px; }
   .site-header:has(+ main .home-page) .header-account { padding: 7px 8px; }
   .site-header:has(+ main .home-page) .main-nav { gap: 0; font-size: 13px; }
