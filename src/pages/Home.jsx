@@ -46,7 +46,7 @@ export default function Home() {
       <section className="section container">
         <div className="section-heading">
           <div><span className="eyebrow">{t('home.findYours')}</span><h2>{t('home.popularCategories')}</h2></div>
-          <Link className="text-link" to="/catalog">{t('home.allBouquetsLink')} <span>↗</span></Link>
+          <Link className="text-link" to="/catalog">{t('home.allBouquetsLink')} <span>→</span></Link>
         </div>
         <div className="category-grid">{categories.map((category) => <CategoryCard key={category.id} category={category} />)}</div>
       </section>

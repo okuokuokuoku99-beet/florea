@@ -11,7 +11,7 @@ export default function CategoryCard({ category }) {
     <Link className="category-card" to={`/catalog?category=${category.id}`}>
       <FlowerArt product={translateProduct({ ...preview, image: category.previewImage })} className={`category-art ${category.color}`} />
       <span>{categoryName(category.id)}</span>
-      <span className="category-arrow" aria-hidden="true">↗</span>
+      <span className="category-arrow" aria-hidden="true">→</span>
     </Link>
   );
 }
