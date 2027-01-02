@@ -52,7 +52,7 @@ export default function ForgotPassword() {
           {message && <p className="success-message" role="status">{message}</p>}
           {error && <p className="error-message" role="alert">{error}</p>}
           <button className="button button-primary" type="submit" disabled={sending}>
-            {sending ? t('account.sending') : t('account.sendResetLink')} <span>↗</span>
+            {sending ? t('account.sending') : t('account.sendResetLink')} <span className="arrow">→</span>
           </button>
         </form>
         <p className="demo-notice">{t('account.resetDemoNotice')}</p>

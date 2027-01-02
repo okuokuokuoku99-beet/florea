@@ -12,12 +12,12 @@ export default function OrderSuccess() {
         <span>✿</span>
         <h1>{t('success.notFound')}</h1>
         <p>{t('success.notFoundDescription')}</p>
-        <Link className="button button-primary" to="/catalog">{t('success.backToCatalog')} <span>↗</span></Link>
+        <Link className="button button-primary" to="/catalog">{t('success.backToCatalog')} <span className="arrow">→</span></Link>
       </div>
     );
   }
 
   return (
-    <div className="page container empty-state order-success"><span>✿</span><p className="eyebrow">{t('success.thanks')}</p><h1>{t('success.preparing')}</h1><p>{t('success.orderNumber', { id: order.orderNumber || order.id })} · {formatPrice(order.total)}</p><p className="demo-notice">{t('success.saved')}</p><Link className="button button-primary" to="/catalog">{t('success.backToCatalog')} <span>↗</span></Link></div>
+    <div className="page container empty-state order-success"><span>✿</span><p className="eyebrow">{t('success.thanks')}</p><h1>{t('success.preparing')}</h1><p>{t('success.orderNumber', { id: order.orderNumber || order.id })} · {formatPrice(order.total)}</p><p className="demo-notice">{t('success.saved')}</p><Link className="button button-primary" to="/catalog">{t('success.backToCatalog')} <span className="arrow">→</span></Link></div>
   );
 }

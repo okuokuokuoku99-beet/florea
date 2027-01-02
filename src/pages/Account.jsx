@@ -357,12 +357,12 @@ export default function Account() {
           )}
           {error && <p className="error-message" role="alert">{error}</p>}
           <button className="button button-primary" type="submit" disabled={submitting}>
-            {submitting ? t('account.submitting') : mode === 'register' ? t('account.registerButton') : t('account.loginButton')} <span>→</span>
+            {submitting ? t('account.submitting') : mode === 'register' ? t('account.registerButton') : t('account.loginButton')} <span className="arrow">→</span>
           </button>
         </form>
         {mode === 'login' && (
           <Link className="text-link" to="/forgot-password">
-            {t('account.forgotPassword')} <span>→</span>
+            {t('account.forgotPassword')} <span className="arrow">→</span>
           </Link>
         )}
         <p className="demo-notice">{t('account.serverNotice')}</p>

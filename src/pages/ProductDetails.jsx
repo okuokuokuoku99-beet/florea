@@ -27,7 +27,7 @@ export default function ProductDetails() {
   useEffect(() => {
     if (id) loadReviews(id);
   }, [id, loadReviews]);
-  if (!product) return <div className="container not-found"><h1>{t('product.notFound')}</h1><Link className="text-link" to="/catalog">{t('common.backToCatalog')} ↗</Link></div>;
+  if (!product) return <div className="container not-found"><h1>{t('product.notFound')}</h1><Link className="text-link" to="/catalog">{t('common.backToCatalog')} <span className="arrow">→</span></Link></div>;
   const localizedProduct = translateProduct(product);
 
   const tabContent = {
@@ -54,9 +54,9 @@ export default function ProductDetails() {
               <button type="button" onClick={() => setQuantity((value) => value + 1)} aria-label={t('common.increaseQuantity')}>+</button>
             </div>
           </div>
-          <button className="button button-primary detail-add-button" onClick={() => { addToCart({ ...product, image: product.gallery?.[0] || product.image }, size, quantity); setAdded(true); }}>{t('common.addToCart')} <span>↗</span></button>
-          <button className="button booking-button" type="button" onClick={() => setBookingOpen(true)}>{t('booking.reserve')} <span>↗</span></button>
-          {added && <p className="success-message" role="status">{t('common.addedToCart')} <Link to="/cart">{t('common.goToCart')}</Link></p>}
+          <button className="button button-primary detail-add-button" onClick={() => { addToCart({ ...product, image: product.gallery?.[0] || product.image }, size, quantity); setAdded(true); }}>{t('common.addToCart')} <span className="arrow">→</span></button>
+          <button className="button booking-button" type="button" onClick={() => setBookingOpen(true)}>{t('booking.reserve')} <span className="arrow">→</span></button>
+          {added && <p className="success-message" role="status">{t('common.addedToCart')} <Link to="/cart">{t('common.goToCart')} <span className="arrow">→</span></Link></p>}
           <button className={`detail-favorite ${favorites.includes(product.id) ? 'is-favorite' : ''}`} onClick={() => toggleFavorite(product.id)}>{favorites.includes(product.id) ? t('common.inFavorites') : t('common.addToFavorites')}</button>
           <div className="product-perks"><span>✿ {t('common.freshFlowers')}</span><span>⌂ {t('common.todayDelivery')}</span><span>♡ {t('common.cardIncluded')}</span></div>
           <div className="product-tabs">

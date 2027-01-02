@@ -63,7 +63,7 @@ export default function Checkout() {
         <fieldset><legend>{t('checkout.payment')}</legend><label className="radio-option"><input name="payment" type="radio" value="cash" defaultChecked /> {t('checkout.cash')} <span>{t('cart.free')}</span></label><label className="radio-option"><input name="payment" type="radio" value="card" /> {t('checkout.cardPayment')}</label></fieldset>
         <p className="demo-notice">{t('checkout.demoNotice')}</p>
         {error && <p className="error-message" role="alert">{error}</p>}
-        <button className="button button-primary" type="submit" disabled={submitting} aria-busy={submitting}>{submitting ? t('checkout.submitting') : t('checkout.confirm')} <span>↗</span></button>
+        <button className="button button-primary" type="submit" disabled={submitting} aria-busy={submitting}>{submitting ? t('checkout.submitting') : t('checkout.confirm')} <span className="arrow">→</span></button>
       </form><aside className="order-summary"><h2>{t('checkout.order')}</h2>        {cart.map((item) => { const product = resolveItem(item); const localizedProduct = product && translateProduct(product); return product ? <div className="checkout-product" key={`${item.id}-${item.size}`}><span>{localizedProduct.name} × {item.quantity}</span><b>{formatPrice(getProductPrice(product, item.size) * item.quantity)}</b></div> : null; })}<hr /><div className="summary-total"><strong>{t('cart.total')}</strong><strong>{formatPrice(total)}</strong></div><small>{deliveryMethod === 'courier' ? t('checkout.cityDeliveryIncluded') : t('checkout.pickupFree')}</small></aside></div>
     </div>
   );

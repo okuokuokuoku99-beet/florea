@@ -22,7 +22,7 @@ export default function Home() {
           </div>
           <div className="hero-divider" aria-hidden="true"><span /><b>♥</b><span /></div>
           <p className="hero-slogan">{t('home.heroSloganFirst')}<br />{t('home.heroSloganSecond')} <span>♡</span></p>
-          <Link className="button button-primary hero-cta" to="/catalog">{t('home.catalogCta')} <span>›</span></Link>
+          <Link className="button button-primary hero-cta" to="/catalog">{t('home.catalogCta')} <span className="arrow">→</span></Link>
           <div className="hero-benefits">
             <div className="hero-benefit" role="link" tabIndex={0} aria-label={t('home.fastDeliveryFirst')} onClick={() => navigate('/delivery')} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); navigate('/delivery'); } }}>
               <svg viewBox="0 0 34 28" fill="none" aria-hidden="true"><path d="M2 5h19v16H2zM21 10h6l5 6v5H21z" /><circle cx="9" cy="22" r="3" /><circle cx="26" cy="22" r="3" /><path d="M5 9h8M1 13h8" /></svg>
@@ -46,7 +46,7 @@ export default function Home() {
       <section className="section container">
         <div className="section-heading">
           <div><span className="eyebrow">{t('home.findYours')}</span><h2>{t('home.popularCategories')}</h2></div>
-          <Link className="text-link" to="/catalog">{t('home.allBouquetsLink')} <span>→</span></Link>
+          <Link className="text-link" to="/catalog">{t('home.allBouquetsLink')} <span className="arrow">→</span></Link>
         </div>
         <div className="category-grid">{categories.map((category) => <CategoryCard key={category.id} category={category} />)}</div>
       </section>
@@ -55,7 +55,7 @@ export default function Home() {
         <div className="container">
           <div className="section-heading">
             <div><span className="eyebrow">{t('home.createdWithCare')}</span><h2>{t('home.favoriteBouquets')}</h2></div>
-            <Link className="text-link" to="/catalog">{t('home.toCatalog')} <span>↗</span></Link>
+            <Link className="text-link" to="/catalog">{t('home.toCatalog')} <span className="arrow">→</span></Link>
           </div>
           <div className="product-grid">{activeProducts.filter((product) => product.featured).map((product) => <FlowerCard key={product.id} product={product} />)}</div>
         </div>

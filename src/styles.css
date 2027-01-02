@@ -135,6 +135,9 @@ h1 em, h2 em { color: var(--pink); font-weight: 400; }
 .category-card > span:not(.category-arrow) { position: relative; z-index: 1; padding: 8px 11px; border-radius: 20px; background: rgba(255,250,247,.88); }
 .category-arrow { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; padding: 0 2px; margin: 0 2px; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--pink); font: 500 16px 'DM Sans', sans-serif; line-height: 1; }
 .category-arrow::before, .category-arrow::after { content: none; }
+.arrow { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; padding: 0 2px; margin: 0 2px; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--pink); font: 500 16px 'DM Sans', sans-serif; line-height: 1; }
+.arrow::before, .arrow::after { content: none; }
+.button-primary .arrow { color: inherit; }
 .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 .flower-card { overflow: hidden; border: 1px solid #f0e5e1; border-radius: 12px; background: #fffdfa; transition: transform .25s, box-shadow .25s; }
 .flower-card:hover { transform: translateY(-4px); box-shadow: 0 14px 32px #563a2e12; }

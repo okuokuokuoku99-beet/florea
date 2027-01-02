@@ -122,7 +122,7 @@ export default function ResetPassword() {
           {message && <p className="success-message" role="status">{message}</p>}
           {error && <p className="error-message" role="alert">{error}</p>}
           <button className="button button-primary" type="submit" disabled={submitting}>
-            {submitting ? t('account.submitting') : t('account.saveNewPassword')} <span>↗</span>
+            {submitting ? t('account.submitting') : t('account.saveNewPassword')} <span className="arrow">→</span>
           </button>
         </form>
       </div>
